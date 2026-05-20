@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Морские дела</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#20B2AA">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Список дел</h1>
+        
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Написать новое дело..." autocomplete="off">
+            <button id="addTaskBtn">➕ Добавить</button>
+        </div>
+
+        <div class="stats">
+            <span>📌 Всего: <span id="totalCount">0</span></span>
+            <span>✅ Выполнено: <span id="completedCount">0</span></span>
+        </div>
+
+        <ul id="taskList" class="task-list">
+            <!-- Сюда будут добавляться задачи -->
+        </ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #20B2AA 0%, #008B8B 100%);
+    /* Цвет морской волны (DarkCyan, LightSeaGreen) */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(2px);
+    border-radius: 32px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 600px;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+h1 {
+    text-align: center;
+    color: #1A5F5A;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.input-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid #E0E0E0;
+    border-radius: 60px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+#taskInput:focus {
+    border-color: #20B2AA;
+    box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.2);
+}
+
+#addTaskBtn {
+    background-color: #20B2AA;
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 60px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#addTaskBtn:hover {
+    background-color: #008B8B;
+    transform: scale(1.02);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    background: #F0F9F9;
+    padding: 12px 20px;
+    border-radius: 60px;
+    margin-bottom: 20px;
+    color: #1F5E5A;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.task-item {
+    background: white;
+    border-radius: 50px;
+    padding: 8px 8px 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2F0EF;
+    transition: 0.2s;
+}
+
+.task-text {
+    flex: 1;
+    font-size: 16px;
+    word-break: break-word;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    color: #96B6B3;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #FF7E6B;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #FFE9E6;
+    color: #E63946;
+}
+
+/* Стили для скроллбара */
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.task-list::-webkit-scrollbar-track {
+    background: #E0F0EF;
+    border-radius: 10px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+    background: #20B2AA;
+    border-radius: 10px;
+}
+
+/* Адаптивность */
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+    .input-section {
+        flex-direction: column;
+    }
+    #addTaskBtn {
+        padding: 12px;
+    }
+}
