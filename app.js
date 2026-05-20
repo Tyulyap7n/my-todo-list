@@ -1,4 +1,4 @@
-// --- Логика работы со списком дел ---
+// --- Логика списка дел ---
 const taskInput = document.getElementById('taskInput');
 const addBtn = document.getElementById('addTaskBtn');
 const taskList = document.getElementById('taskList');
@@ -7,7 +7,6 @@ const completedSpan = document.getElementById('completedCount');
 
 let tasks = [];
 
-// Загрузка из localStorage
 function loadTasks() {
     const stored = localStorage.getItem('pwa_tasks');
     if (stored) {
@@ -16,25 +15,19 @@ function loadTasks() {
     renderTasks();
 }
 
-// Сохранение в localStorage
 function saveTasks() {
     localStorage.setItem('pwa_tasks', JSON.stringify(tasks));
     updateStats();
 }
 
-// Обновление счетчиков
 function updateStats() {
     totalSpan.textContent = tasks.length;
     const completed = tasks.filter(task => task.completed).length;
     completedSpan.textContent = completed;
 }
 
-// Рендер списка
 function renderTasks() {
-    if (!taskList) return;
-    
     taskList.innerHTML = '';
-    
     if (tasks.length === 0) {
         const emptyLi = document.createElement('li');
         emptyLi.className = 'task-item';
@@ -59,7 +52,6 @@ function renderTasks() {
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-btn';
             deleteBtn.innerHTML = '🗑️';
-            deleteBtn.title = 'Удалить';
             deleteBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 deleteTask(index);
@@ -71,11 +63,10 @@ function renderTasks() {
             taskList.appendChild(li);
         });
     }
-    
     updateStats();
 }
 
-function addTask() {
+async function addTask() {
     const text = taskInput.value.trim();
     if (text === '') {
         alert('Пожалуйста, введите текст задачи!');
@@ -91,6 +82,29 @@ function addTask() {
     taskInput.value = '';
     saveTasks();
     renderTasks();
+    
+    // === ЛОКАЛЬНОЕ УВЕДОМЛЕНИЕ ===
+    if ('Notification' in window && Notification.permission === 'granted') {
+        // Показываем уведомление через Service Worker (даже если страница не в фокусе)
+        const registration = await navigator.serviceWorker.ready;
+        registration.showNotification('📝 Новое дело', {
+            body: `Добавлено: ${text}`,
+            icon: 'icons/icon-192x192.png',
+            badge: 'icons/badge-72x72.png', // маленькая иконка
+            vibrate: [200, 100, 200]
+        });
+    } else if ('Notification' in window && Notification.permission !== 'denied') {
+        // Запрашиваем разрешение при первом добавлении
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+            // Повторно показываем уведомление
+            const registration = await navigator.serviceWorker.ready;
+            registration.showNotification('📝 Новое дело', {
+                body: `Добавлено: ${text}`,
+                icon: 'icons/icon-192x192.png'
+            });
+        }
+    }
 }
 
 function toggleTask(index) {
@@ -110,16 +124,15 @@ taskInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') addTask();
 });
 
-// --- Регистрация Service Worker для PWA ---
+// --- Регистрация Service Worker ---
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').then(registration => {
-            console.log('✅ ServiceWorker зарегистрирован: ', registration.scope);
-        }).catch(error => {
-            console.log('❌ Ошибка регистрации ServiceWorker: ', error);
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+            console.log('✅ ServiceWorker зарегистрирован');
+        }).catch(err => {
+            console.log('❌ Ошибка ServiceWorker:', err);
         });
     });
 }
 
-// Загружаем задачи при старте
 loadTasks();

@@ -7,11 +7,20 @@
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#20B2AA">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Морские дела">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
 </head>
 <body>
     <div class="container">
         <h1>📋 Список дел</h1>
         
+        <!-- Блок для статуса уведомлений (опционально) -->
+        <div class="notification-status" style="text-align: center; margin: 10px 0; font-size: 14px; color: #1A5F5A;">
+            ⚡ Уведомления будут показываться при добавлении задач
+        </div>
+
         <div class="input-section">
             <input type="text" id="taskInput" placeholder="Написать новое дело..." autocomplete="off">
             <button id="addTaskBtn">➕ Добавить</button>
@@ -22,11 +31,8 @@
             <span>✅ Выполнено: <span id="completedCount">0</span></span>
         </div>
 
-        <ul id="taskList" class="task-list">
-            <!-- Сюда будут добавляться задачи -->
-        </ul>
+        <ul id="taskList" class="task-list"></ul>
     </div>
-
     <script src="app.js"></script>
 </body>
 </html>
